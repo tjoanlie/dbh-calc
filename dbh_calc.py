@@ -23,11 +23,15 @@ H          -> Activate Hexadecimal base
 0 - 9      -> Enter number for decimal and hexadecimal base
 a - f      -> Enter number for hexadecimal base
 Backspace  -> Undo previous number entry
-Delete     -> Clears everything
-Enter      -> Display result
-F          -> Toggle functions
+Delete     -> Clears all
+Enter      -> Calculate result
+F          -> Show next functions
 q          -> Quit DBH_CALC
 ***********************************************************************
+Settings:
+DBH_CALC works in both Signed and Unsigned mode. By default it is Unsigned.
+To change toggle functions until Setting appears and tap on it.
+Choose the desired mode as well as precision.
 """
 
 WHITE_BGND       = 'background-color: white;'
@@ -129,7 +133,6 @@ def create_button(text='', colour='', align=''):
     newButton.setFont(QFont('Arial', FONT_SIZE))
     return (newButton)
 
-
 class HelpWindow(QWidget):
     """
     Display help window as a free-floating window.
@@ -138,6 +141,7 @@ class HelpWindow(QWidget):
         super().__init__()
         layout = QVBoxLayout()
         self.label = QLabel(HELP_TEXT)
+        self.label.setStyleSheet("font-family: 'Courier'; font-size: 10pt; font-weight: bold;")
         layout.addWidget(self.label)
         self.setLayout(layout)
         self.setWindowTitle("DBH Help")
